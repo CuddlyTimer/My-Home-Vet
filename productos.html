@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 30px;
+            color: #2b4c7e;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #bce0fd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #2b4c7e;
+            margin-top: 0;
+            border-bottom: 2px solid #e1f0fa;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2b4c7e;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce0fd;
+            border-radius: 6px;
+            background-color: #f8fbfe;
+            color: #2b4c7e;
+            outline: none;
+        }
+
+        .actions-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .btn-add { background-color: #4a90e2; }
+        .btn-add:hover { background-color: #357abd; }
+
+        .btn-delete { background-color: #e53e3e; }
+        .btn-delete:hover { background-color: #c53030; }
+
+        .btn-back { background-color: #718096; }
+        .btn-back:hover { background-color: #4a5568; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #bce0fd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e1f0fa;
+            color: #2b4c7e;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fbfe;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>Gestión de Productos</h1>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="producto">Nombre del Producto</label>
+                <input type="text" id="producto" placeholder="Ej. Croquetas 15kg">
+            </div>
+            <div class="input-group">
+                <label for="precio">Precio ($)</label>
+                <input type="number" id="precio" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label for="stock">Stock</label>
+                <input type="number" id="stock" placeholder="Cantidad">
+            </div>
+        </div>
+
+        <div class="actions-group">
+            <button class="btn btn-add" onclick="agregarProducto()">Agregar</button>
+            <button class="btn btn-delete" onclick="eliminarProducto()">Eliminar</button>
+            <a href="admin.html" class="btn btn-back">Volver</a>
+        </div>
+
+        <table id="tabla-productos">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio ($)</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Antipulgas Pipeta</td>
+                    <td>$250.00</td>
+                    <td>45</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        function agregarProducto() {
+            const producto = document.getElementById('producto').value;
+            const precio = document.getElementById('precio').value;
+            const stock = document.getElementById('stock').value;
+
+            if (!producto || !precio || !stock) {
+                alert('Por favor completa todos los campos.');
+                return;
+            }
+
+            const tbody = document.querySelector('#tabla-productos tbody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${producto}</td>
+                <td>$${parseFloat(precio).toFixed(2)}</td>
+                <td>${stock}</td>
+            `;
+            tbody.appendChild(newRow);
+
+            document.getElementById('producto').value = '';
+            document.getElementById('precio').value = '';
+            document.getElementById('stock').value = '';
+        }
+
+        function eliminarProducto() {
+            const tbody = document.querySelector('#tabla-productos tbody');
+            if (tbody.rows.length > 0) tbody.deleteRow(tbody.rows.length - 1);
+        }
+
+        let timeoutInactividad;
+
+        function reiniciarTemporizador() {
+            clearTimeout(timeoutInactividad);
+            timeoutInactividad = setTimeout(() => {
+                window.location.href = "login.html";
+            }, 600000);
+        }
+
+        window.onload = reiniciarTemporizador;
+        window.onmousemove = reiniciarTemporizador;
+        window.onmousedown = reiniciarTemporizador;
+        window.onclick = reiniciarTemporizador;
+        window.onkeypress = reiniciarTemporizador;
+        window.addEventListener('scroll', reiniciarTemporizador, true);
+    </script>
+
+</body>
+</html>

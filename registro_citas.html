@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Citas | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 30px;
+            color: #2b4c7e;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #bce0fd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: #2b4c7e;
+            margin-top: 0;
+            border-bottom: 2px solid #e1f0fa;
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2b4c7e;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce0fd;
+            border-radius: 6px;
+            background-color: #f8fbfe;
+            color: #2b4c7e;
+            outline: none;
+        }
+
+        .actions-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .btn-add {
+            background-color: #4a90e2;
+        }
+
+        .btn-add:hover {
+            background-color: #357abd;
+        }
+
+        .btn-delete-row {
+            padding: 6px 12px;
+            background-color: #e53e3e;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-delete-row:hover {
+            background-color: #c53030;
+        }
+
+        .btn-back {
+            background-color: #718096;
+        }
+
+        .btn-back:hover {
+            background-color: #4a5568;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #bce0fd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e1f0fa;
+            color: #2b4c7e;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fbfe;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <h1>Registro de Citas</h1>
+
+        <div class="form-grid">
+            <div class="input-group">
+                <label for="mascota">Mascota / Dueño</label>
+                <input type="text" id="mascota" placeholder="Ej. Firulais (Juan)">
+            </div>
+            <div class="input-group">
+                <label for="servicio">Servicio / Consulta</label>
+                <select id="servicio">
+                    <option value="Consulta General">Consulta General</option>
+                    <option value="Vacunación">Vacunación</option>
+                    <option value="Desparasitación">Desparasitación</option>
+                    <option value="Cirugía">Cirugía</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha">
+            </div>
+            <div class="input-group">
+                <label for="hora">Hora</label>
+                <input type="time" id="hora">
+            </div>
+        </div>
+
+        <div class="actions-group">
+            <button class="btn btn-add" onclick="agregarCita()">Agregar</button>
+            <a href="admin.html" class="btn btn-back">Volver</a>
+        </div>
+
+        <table id="tabla-citas">
+            <thead>
+                <tr>
+                    <th>Mascota / Dueño</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Rocky (Ana Ruiz)</td>
+                    <td>Vacunación</td>
+                    <td>2026-11-03</td>
+                    <td>10:00</td>
+                    <td><button class="btn-delete-row" onclick="eliminarFila(this)">Eliminar</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        let citasData = [
+            { mascota: "Rocky (Ana Ruiz)", servicio: "Vacunación", fecha: "2026-11-03", hora: "10:00" }
+        ];
+
+        function renderizarTabla() {
+            citasData.sort((a, b) => {
+                const dateTimeA = new Date(`${a.fecha}T${a.hora}`);
+                const dateTimeB = new Date(`${b.fecha}T${b.hora}`);
+                return dateTimeA - dateTimeB;
+            });
+
+            const tbody = document.querySelector('#tabla-citas tbody');
+            tbody.innerHTML = "";
+
+            citasData.forEach((cita, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${cita.mascota}</td>
+                    <td>${cita.servicio}</td>
+                    <td>${cita.fecha}</td>
+                    <td>${cita.hora}</td>
+                    <td><button class="btn-delete-row" onclick="eliminarCitaIndex(${index})">Eliminar</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function agregarCita() {
+            const mascota = document.getElementById('mascota').value;
+            const servicio = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+
+            if (!mascota || !fecha || !hora) {
+                alert('Por favor llena los campos requeridos.');
+                return;
+            }
+
+            citasData.push({ mascota, servicio, fecha, hora });
+            renderizarTabla();
+
+            document.getElementById('mascota').value = '';
+            document.getElementById('fecha').value = '';
+            document.getElementById('hora').value = '';
+        }
+
+        function eliminarCitaIndex(index) {
+            citasData.splice(index, 1);
+            renderizarTabla();
+        }
+
+        let timeoutInactividad;
+
+        function reiniciarTemporizador() {
+            clearTimeout(timeoutInactividad);
+            timeoutInactividad = setTimeout(() => {
+                window.location.href = "login.html";
+            }, 600000);
+        }
+
+        window.onload = () => {
+            reiniciarTemporizador();
+            renderizarTabla();
+        };
+        window.onmousemove = reiniciarTemporizador;
+        window.onmousedown = reiniciarTemporizador;
+        window.onclick = reiniciarTemporizador;
+        window.onkeypress = reiniciarTemporizador;
+        window.addEventListener('scroll', reiniciarTemporizador, true);
+    </script>
+
+</body>
+</html>

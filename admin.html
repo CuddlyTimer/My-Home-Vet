@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal Administrador | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 20px;
+            color: #2b4c7e;
+        }
+
+        .header-marquee {
+            background-color: #ffffff;
+            border: 1px solid #bce0fd;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header-marquee h1 {
+            margin: 0;
+            color: #2b4c7e;
+            font-size: 24px;
+        }
+
+        .admin-layout {
+            display: flex;
+            gap: 20px;
+            min-height: 80vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #ffffff;
+            border: 1px solid #bce0fd;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #2b4c7e;
+            margin-top: 0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1f0fa;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .nav-links a {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: #e1f0fa;
+            color: #2b4c7e;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background-color: #4a90e2;
+            color: #ffffff;
+        }
+
+        .logout-link {
+            text-align: center;
+            padding: 12px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background 0.3s;
+            margin-top: auto;
+        }
+
+        .logout-link:hover {
+            background-color: #fca5a5;
+        }
+
+        .main-content {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid #bce0fd;
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .welcome-card {
+            border: 2px dashed #a3c9f1;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            background-color: #f8fbfe;
+        }
+
+        .welcome-card h1 {
+            color: #2b4c7e;
+            margin-top: 0;
+        }
+
+        .welcome-card h3 {
+            color: #5a738e;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-marquee">
+        <marquee behavior="scroll" direction="left">
+            <h1>MENÚ PRINCIPAL DE ADMINISTRADOR</h1>
+        </marquee>
+    </div>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div>
+                <h2>Administrador</h2>
+                <nav class="nav-links">
+                    <a href="resumen_ventas.html">Resumen de Venta</a>
+                    <a href="registro_citas.html">Registro de citas</a>
+                    <a href="estadistica.html">Estadística</a>
+                    <a href="productos.html">Productos</a>
+                </nav>
+            </div>
+            
+            <a href="index.html" class="logout-link">⬅ Cerrar sesión</a>
+        </aside>
+
+        <main class="main-content">
+            <div class="welcome-card">
+                <h1>¡Bienvenido de vuelta!</h1>
+                <h3>Seleccione por favor la acción que desea realizar, señor Administrador.</h3>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let timeoutInactividad;
+
+        function reiniciarTemporizador() {
+            clearTimeout(timeoutInactividad);
+            timeoutInactividad = setTimeout(() => {
+                window.location.href = "login.html";
+            }, 600000);
+        }
+
+        window.onload = reiniciarTemporizador;
+        window.onmousemove = reiniciarTemporizador;
+        window.onmousedown = reiniciarTemporizador;
+        window.onclick = reiniciarTemporizador;
+        window.onkeypress = reiniciarTemporizador;
+        window.addEventListener('scroll', reiniciarTemporizador, true);
+    </script>
+
+</body>
+</html>

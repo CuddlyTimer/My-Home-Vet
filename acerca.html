@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 30px;
+            color: #2b4c7e;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2b4c7e;
+        }
+
+        .container-acerca {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid #bce0fd;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .acerca-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e1f0fa;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .acerca-text {
+            flex: 2;
+            padding-right: 20px;
+        }
+
+        .acerca-text h2 {
+            margin-top: 0;
+            color: #2b4c7e;
+        }
+
+        .acerca-logo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .acerca-logo img {
+            max-width: 140px;
+            border-radius: 50%;
+            border: 3px solid #bce0fd;
+        }
+
+        .bottom-section {
+            display: flex;
+            gap: 20px;
+        }
+
+        .opcion-col {
+            flex: 1.5;
+            padding-right: 15px;
+            border-right: 1px solid #e1f0fa;
+        }
+
+        .contacto-col {
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .contacto-col h3, .opcion-col h3 {
+            color: #2b4c7e;
+        }
+
+        .contacto-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contacto-list li {
+            margin-bottom: 10px;
+            color: #5a738e;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Principal</a>
+            <a href="acerca.html">Acerca</a>
+            <a href="catalogo.html">Servicios y Productos</a>
+            <a href="login.html">Agendar Cita</a>
+        </nav>
+    </header>
+
+    <main class="container-acerca">
+        <section class="acerca-section">
+            <div class="acerca-text">
+                <h2>ACERCA DE</h2>
+                <p>
+                    Somos una clínica veterinaria mexicana que siempre vela por la salud de nuestras mascotas y la satisfacción de nuestros clientes.
+                </p>
+            </div>
+            <div class="acerca-logo">
+                <img src="Logotipo.jpeg" alt="Logo Veterinaria">
+            </div>
+        </section>
+
+        <section class="bottom-section">
+            <article class="opcion-col">
+                <h3>¿Por qué somos una excelente opción?</h3>
+                <p>
+                    No solo por nuestra amplia dominación de la doctrina, sino por nuestra pasión e interés de ayudar a las mascotas y a sus dueños nos hace una opción muy considerable y excelente.
+                </p>
+                <p>
+                    Además nos caracterizamos por:<br><br>
+                    Brindar atención personalizada y de calidad para cada una de nuestras mascotas.<br><br>
+                    Contar con un equipo de profesionales capacitados y comprometidos con su bienestar.<br><br>
+                    Ofrecer servicios veterinarios integrales para prevenir, diagnosticar y tratar enfermedades.<br><br>
+                    Utilizar herramientas y tratamientos adecuados para garantizar la salud de cada paciente.<br><br>
+                    Crear un ambiente de confianza, respeto y cariño tanto para las mascotas como para sus dueños.<br><br><br>
+                    Nuestra misión es cuidar a quienes nos brindan amor incondicional, ofreciendo atención veterinaria con compromiso, profesionalismo y corazón.
+                </p>
+            </article>
+
+            <article class="contacto-col">
+                <h3>Contáctanos</h3>
+                <ul class="contacto-list">
+                    <p> F  My Home Vet</p>
+                <p>X  @myhomevet</p>
+                <p>📷 @myhomevet</p>
+                <p>📞 +52 55 2348 6050</p>
+                <p>📧 myhomevet@hotmail.com</p>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

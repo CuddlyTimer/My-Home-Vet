@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accede | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 30px;
+            color: #2b4c7e;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2b4c7e;
+        }
+
+        .auth-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 75vh;
+        }
+
+        .login-container {
+            display: flex;
+            width: 800px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #bce0fd;
+        }
+
+        .welcome-panel {
+            flex: 1;
+            background-color: #e1f0fa;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .welcome-panel h1 {
+            color: #2b4c7e;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 160px;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .login-panel {
+            flex: 1.2;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-panel h2 {
+            color: #2b4c7e;
+            margin: 0 0 8px 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #6b829d;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bce0fd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background-color: #f8fbfe;
+        }
+
+        .form-group input:focus {
+            border-color: #4a90e2;
+            background-color: #ffffff;
+        }
+
+        button[type="button"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="button"]:hover {
+            background-color: #357abd;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #6b829d;
+        }
+
+        .register-text a {
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Principal</a>
+            <a href="acerca.html">Acerca</a>
+            <a href="catalogo.html">Servicios y Productos</a>
+            <a href="login.html">Agendar Cita</a>
+        </nav>
+    </header>
+
+    <div class="auth-wrapper">
+        <main class="login-container">
+            <section class="welcome-panel">
+                <h1>¡Bienvenido!</h1>
+                <div class="logo-container">
+                    <img src="Logotipo.jpeg" alt="Logo My Home Vet">
+                </div>
+            </section>
+
+            <section class="login-panel">
+                <h2>Accede</h2>
+                <p class="subtitle">Accede para obtener todos los beneficios.</p>
+
+                <div id="error-login" class="error-msg">Usuario o contraseña incorrectos.</div>
+
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Username"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Contraseña"
+                            required>
+                    </div>
+
+                    <button type="button" onclick="validarLogin()">Acceder</button>
+                </form>
+
+                <p class="register-text">
+                    ¿No tienes una cuenta?
+                    <a href="registro.html">Regístrate aquí</a>
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function validarLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const errorDiv = document.getElementById('error-login');
+
+            if (user === "AldoAdmin" && pass === "Aldo2010!") {
+                window.location.href = "admin.html";
+            } else if (user === "Aldo" && pass === "Aldo2010!") {
+                window.location.href = "agendar_cita.html";
+            } else {
+                errorDiv.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>

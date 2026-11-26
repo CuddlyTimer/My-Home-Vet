@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita | My Home Vet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f7fc;
+            margin: 0;
+            padding: 30px;
+            color: #2b4c7e;
+        }
+
+        header {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #4a90e2;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2b4c7e;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #bce0fd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2b4c7e;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2b4c7e;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bce0fd;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #f8fbfe;
+            color: #2b4c7e;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .form-group select:focus {
+            border-color: #4a90e2;
+            background-color: #ffffff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #357abd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Principal</a>
+            <a href="acerca.html">Acerca</a>
+            <a href="agendar_cita.html">Servicios</a>
+            <a href="login.html">Acceder</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <h2>Agendar Cita</h2>
+        
+        <form action="#" method="POST" onsubmit="alert('¡Cita agendada correctamente!'); return false;">
+            
+            <div class="form-group">
+                <label for="tipo-animal">Tipo de animal</label>
+                <select id="tipo-animal" name="tipo_animal" required>
+                    <option value="" disabled selected>Tipo de animal</option>
+                    <option value="perro">Perro</option>
+                    <option value="gato">Gato</option>
+                    <option value="ave">Ave</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="talla">Talla</label>
+                <select id="talla" name="talla" required>
+                    <option value="" disabled selected>Talla</option>
+                    <option value="pequeno">Pequeño</option>
+                    <option value="mediano">Mediano</option>
+                    <option value="grande">Grande</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="edad">Edad</label>
+                <select id="edad" name="edad" required>
+                    <option value="" disabled selected>Edad</option>
+                    <option value="cachorro">Cachorro / Joven</option>
+                    <option value="adulto">Adulto</option>
+                    <option value="senior">Senior</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fecha">Fecha</label>
+                <select id="fecha" name="fecha" required>
+                    <option value="" disabled selected>Fecha</option>
+                    <option value="hoy">Hoy</option>
+                    <option value="manana">Mañana</option>
+                    <option value="proxima_semana">Próxima semana</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Confirmar Cita</button>
+        </form>
+    </main>
+
+</body>
+</html>
