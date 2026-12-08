@@ -143,8 +143,7 @@
         </div>
 
         <div class="actions-group">
-            <button class="btn btn-add" onclick="agregarVenta()">Agregar</button>
-            <button class="btn btn-delete" onclick="eliminarUltima()">Eliminar</button>
+            <button class="btn btn-add" id="btn-agregar">Agregar</button>
             <a href="admin.html" class="btn btn-back">Volver</a>
         </div>
 
@@ -155,75 +154,14 @@
                     <th>Monto ($)</th>
                     <th>Método de Pago</th>
                     <th>Fecha</th>
+                    <th>Acción</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Carlos Gómez</td>
-                    <td>$450.00</td>
-                    <td>Efectivo</td>
-                    <td>2026-11-01</td>
-                </tr>
-                <tr>
-                    <td>María López</td>
-                    <td>$1,200.00</td>
-                    <td>Tarjeta</td>
-                    <td>2026-11-02</td>
-                </tr>
             </tbody>
         </table>
     </main>
 
-    <script>
-        function agregarVenta() {
-            const cliente = document.getElementById('cliente').value;
-            const monto = document.getElementById('monto').value;
-            const metodo = document.getElementById('metodo').value;
-            const fecha = document.getElementById('fecha').value;
-
-            if (!cliente || !monto || !fecha) {
-                alert('Por favor completa todos los campos.');
-                return;
-            }
-
-            const tbody = document.querySelector('#tabla-ventas tbody');
-            const newRow = document.createElement('tr');
-            newRow.innerHTML = `
-                <td>${cliente}</td>
-                <td>$${parseFloat(monto).toFixed(2)}</td>
-                <td>${metodo}</td>
-                <td>${fecha}</td>
-            `;
-            tbody.appendChild(newRow);
-
-            document.getElementById('cliente').value = '';
-            document.getElementById('monto').value = '';
-            document.getElementById('fecha').value = '';
-        }
-
-        function eliminarUltima() {
-            const tbody = document.querySelector('#tabla-ventas tbody');
-            if (tbody.rows.length > 0) {
-                tbody.deleteRow(tbody.rows.length - 1);
-            }
-        }
-
-        let timeoutInactividad;
-
-        function reiniciarTemporizador() {
-            clearTimeout(timeoutInactividad);
-            timeoutInactividad = setTimeout(() => {
-                window.location.href = "login.html";
-            }, 600000);
-        }
-
-        window.onload = reiniciarTemporizador;
-        window.onmousemove = reiniciarTemporizador;
-        window.onmousedown = reiniciarTemporizador;
-        window.onclick = reiniciarTemporizador;
-        window.onkeypress = reiniciarTemporizador;
-        window.addEventListener('scroll', reiniciarTemporizador, true);
-    </script>
-
+    <script type="module" src="js/page-ventas.js"></script>
 </body>
 </html>
