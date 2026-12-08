@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -97,6 +98,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <header>
@@ -110,9 +112,9 @@
 
     <main class="form-container">
         <h2>Agendar Cita</h2>
-        
-        <form action="#" method="POST" onsubmit="alert('¡Cita agendada correctamente!'); return false;">
-            
+
+        <form id="form-cita">
+
             <div class="form-group">
                 <label for="tipo-animal">Tipo de animal</label>
                 <select id="tipo-animal" name="tipo_animal" required>
@@ -145,18 +147,38 @@
             </div>
 
             <div class="form-group">
-                <label for="fecha">Fecha</label>
-                <select id="fecha" name="fecha" required>
-                    <option value="" disabled selected>Fecha</option>
-                    <option value="hoy">Hoy</option>
-                    <option value="manana">Mañana</option>
-                    <option value="proxima_semana">Próxima semana</option>
+                <label for="mascota">Nombre de la mascota</label>
+                <input type="text" id="mascota" required
+                    style="width:100%;padding:10px;border:1px solid #bce0fd;border-radius:6px;">
+            </div>
+
+            <div class="form-group">
+                <label for="servicio">Servicio</label>
+                <select id="servicio" required>
+                    <option value="Consulta General">Consulta General</option>
+                    <option value="Vacunación">Vacunación</option>
+                    <option value="Desparasitación">Desparasitación</option>
+                    <option value="Cirugía">Cirugía</option>
                 </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" required
+                    style="width:100%;padding:10px;border:1px solid #bce0fd;border-radius:6px;">
+            </div>
+
+            <div class="form-group">
+                <label for="hora">Hora</label>
+                <input type="time" id="hora" required
+                    style="width:100%;padding:10px;border:1px solid #bce0fd;border-radius:6px;">
             </div>
 
             <button type="submit" class="btn-submit">Confirmar Cita</button>
         </form>
     </main>
-
+    <script type="module" src="js/page-agendar.js"></script>
+    <script type="module" src="js/nav.js"></script>
 </body>
+
 </html>

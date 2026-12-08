@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Menú Principal Administrador | My Home Vet</title>
@@ -22,7 +23,7 @@
             border-radius: 10px;
             padding: 10px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         .header-marquee h1 {
@@ -46,7 +47,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
         .sidebar h2 {
@@ -90,7 +91,6 @@
             font-weight: bold;
             border-radius: 8px;
             transition: background 0.3s;
-            margin-top: auto;
         }
 
         .logout-link:hover {
@@ -106,7 +106,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
         .welcome-card {
@@ -128,8 +128,27 @@
             font-weight: normal;
             line-height: 1.5;
         }
+
+        .home-link {
+            text-align: center;
+            padding: 12px;
+            background-color: #e1f0fa;
+            color: #2b4c7e;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: auto;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+
+        .home-link:hover {
+            background-color: #4a90e2;
+            color: #ffffff;
+        }
     </style>
 </head>
+
 <body>
 
     <div class="header-marquee">
@@ -150,7 +169,8 @@
                 </nav>
             </div>
             
-            <a href="index.html" class="logout-link">⬅ Cerrar sesión</a>
+            <a href="index.html" class="home-link">Ir a la página principal</a>
+            <a href="index.html" class="logout-link" id="btn-logout">⬅ Cerrar sesión</a>
         </aside>
 
         <main class="main-content">
@@ -161,23 +181,8 @@
         </main>
     </div>
 
-    <script>
-        let timeoutInactividad;
-
-        function reiniciarTemporizador() {
-            clearTimeout(timeoutInactividad);
-            timeoutInactividad = setTimeout(() => {
-                window.location.href = "login.html";
-            }, 600000);
-        }
-
-        window.onload = reiniciarTemporizador;
-        window.onmousemove = reiniciarTemporizador;
-        window.onmousedown = reiniciarTemporizador;
-        window.onclick = reiniciarTemporizador;
-        window.onkeypress = reiniciarTemporizador;
-        window.addEventListener('scroll', reiniciarTemporizador, true);
-    </script>
+    <script type="module" src="js/page-admin.js"></script>
 
 </body>
+
 </html>

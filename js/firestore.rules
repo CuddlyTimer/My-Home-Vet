@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Profiles: a user can create their OWN profile only as "cliente".
+    // Only admins can change roles (do the first admin by hand in the console).
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'cliente';
+      allow update, delete: if isAdmin();
+    }
+
+    // username -> email lookup so people can log in with a username
+    match /usernames/{name} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Appointments
+    match /citas/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Products: public read (for the catalog), admin write
+    match /productos/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Admin-only data
+    match /estadistica/{id} { allow read, write: if isAdmin(); }
+    match /ventas/{id}      { allow read, write: if isAdmin(); }
+  }
+}

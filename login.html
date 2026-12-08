@@ -196,7 +196,7 @@
                             required>
                     </div>
 
-                    <button type="button" onclick="validarLogin()">Acceder</button>
+                    <button type="button" id="btn-login">Acceder</button>
                 </form>
 
                 <p class="register-text">
@@ -206,22 +206,8 @@
             </section>
         </main>
     </div>
-
-    <script>
-        function validarLogin() {
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value.trim();
-            const errorDiv = document.getElementById('error-login');
-
-            if (user === "AldoAdmin" && pass === "Aldo2010!") {
-                window.location.href = "admin.html";
-            } else if (user === "Aldo" && pass === "Aldo2010!") {
-                window.location.href = "agendar_cita.html";
-            } else {
-                errorDiv.style.display = "block";
-            }
-        }
-    </script>
+    <script type="module" src="js/page-login.js"></script>
+    <script type="module" src="js/nav.js"></script>
 
 </body>
 </html>

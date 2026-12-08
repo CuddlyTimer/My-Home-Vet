@@ -130,8 +130,7 @@
         </div>
 
         <div class="actions-group">
-            <button class="btn btn-add" onclick="agregarProducto()">Agregar</button>
-            <button class="btn btn-delete" onclick="eliminarProducto()">Eliminar</button>
+            <button class="btn btn-add" id="btn-agregar">Agregar</button>
             <a href="admin.html" class="btn btn-back">Volver</a>
         </div>
 
@@ -141,64 +140,17 @@
                     <th>Producto</th>
                     <th>Precio ($)</th>
                     <th>Stock</th>
+                    <th>Acción</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Antipulgas Pipeta</td>
-                    <td>$250.00</td>
-                    <td>45</td>
                 </tr>
             </tbody>
         </table>
     </main>
 
-    <script>
-        function agregarProducto() {
-            const producto = document.getElementById('producto').value;
-            const precio = document.getElementById('precio').value;
-            const stock = document.getElementById('stock').value;
-
-            if (!producto || !precio || !stock) {
-                alert('Por favor completa todos los campos.');
-                return;
-            }
-
-            const tbody = document.querySelector('#tabla-productos tbody');
-            const newRow = document.createElement('tr');
-            newRow.innerHTML = `
-                <td>${producto}</td>
-                <td>$${parseFloat(precio).toFixed(2)}</td>
-                <td>${stock}</td>
-            `;
-            tbody.appendChild(newRow);
-
-            document.getElementById('producto').value = '';
-            document.getElementById('precio').value = '';
-            document.getElementById('stock').value = '';
-        }
-
-        function eliminarProducto() {
-            const tbody = document.querySelector('#tabla-productos tbody');
-            if (tbody.rows.length > 0) tbody.deleteRow(tbody.rows.length - 1);
-        }
-
-        let timeoutInactividad;
-
-        function reiniciarTemporizador() {
-            clearTimeout(timeoutInactividad);
-            timeoutInactividad = setTimeout(() => {
-                window.location.href = "login.html";
-            }, 600000);
-        }
-
-        window.onload = reiniciarTemporizador;
-        window.onmousemove = reiniciarTemporizador;
-        window.onmousedown = reiniciarTemporizador;
-        window.onclick = reiniciarTemporizador;
-        window.onkeypress = reiniciarTemporizador;
-        window.addEventListener('scroll', reiniciarTemporizador, true);
-    </script>
+    <script type="module" src="js/page-productos.js"></script>
 
 </body>
 </html>

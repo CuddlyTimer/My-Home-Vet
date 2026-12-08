@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -78,6 +79,15 @@
             transform: translateY(-3px);
         }
 
+        .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+
         .tag-categoria {
             display: inline-block;
             font-size: 11px;
@@ -128,6 +138,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <header>
@@ -145,9 +156,11 @@
             <div class="grid-cards">
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/general_checkup.jpg" alt="Consulta General">
                         <span class="tag-categoria">Medicina Preventiva</span>
                         <h3>Consulta General</h3>
-                        <p>Revisión física completa, diagnóstico preventivo y orientación médica para perros, gatos y aves.</p>
+                        <p>Revisión física completa, diagnóstico preventivo y orientación médica para perros, gatos y
+                            aves.</p>
                     </div>
                     <div>
                         <div class="precio">$350.00 MXN</div>
@@ -157,9 +170,11 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/neutering.jpg" alt="Esterilización">
                         <span class="tag-categoria">Cirugía</span>
                         <h3>Esterilización</h3>
-                        <p>Procedimiento quirúrgico seguro con anestesia inhalada monitoreada y cuidados postoperatorios.</p>
+                        <p>Procedimiento quirúrgico seguro con anestesia inhalada monitoreada y cuidados
+                            postoperatorios.</p>
                     </div>
                     <div>
                         <div class="precio">Desde $1,200.00 MXN</div>
@@ -169,9 +184,11 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/vaccination.jpg" alt="Vacunación">
                         <span class="tag-categoria">Medicina Preventiva</span>
                         <h3>Vacunación</h3>
-                        <p>Esquema completo de vacunas para cachorros y refuerzos anuales (antirrábica, quíntuple, triple felina).</p>
+                        <p>Esquema completo de vacunas para cachorros y refuerzos anuales (antirrábica, quíntuple,
+                            triple felina).</p>
                     </div>
                     <div>
                         <div class="precio">Desde $280.00 MXN</div>
@@ -181,9 +198,11 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/grooming.jpg" alt="Corte de Pelo y Baño">
                         <span class="tag-categoria">Estética Canina y Felina</span>
                         <h3>Corte de Pelo y Baño</h3>
-                        <p>Baño medicado o cosmético, corte de pelo según la raza, limpieza de oídos y corte de uñas.</p>
+                        <p>Baño medicado o cosmético, corte de pelo según la raza, limpieza de oídos y corte de uñas.
+                        </p>
                     </div>
                     <div>
                         <div class="precio">Desde $300.00 MXN</div>
@@ -193,9 +212,11 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/deworming.jpg" alt="Desparasitación">
                         <span class="tag-categoria">Medicina Preventiva</span>
                         <h3>Desparasitación</h3>
-                        <p>Control interno y externo contra parásitos gastrointestinales, pulgas, garrapatas y ácaros.</p>
+                        <p>Control interno y externo contra parásitos gastrointestinales, pulgas, garrapatas y ácaros.
+                        </p>
                     </div>
                     <div>
                         <div class="precio">$200.00 MXN</div>
@@ -205,9 +226,11 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/dental_cleaning.jpg" alt="Limpieza Dental">
                         <span class="tag-categoria">Odontología</span>
                         <h3>Limpieza Dental</h3>
-                        <p>Profilaxis dental con ultrasonido para eliminar sarro, mal aliento y prevenir infecciones.</p>
+                        <p>Profilaxis dental con ultrasonido para eliminar sarro, mal aliento y prevenir infecciones.
+                        </p>
                     </div>
                     <div>
                         <div class="precio">$850.00 MXN</div>
@@ -217,6 +240,7 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/ultrasounds.jpg" alt="Ultrasonido y Rayos X">
                         <span class="tag-categoria">Diagnóstico</span>
                         <h3>Ultrasonido y Rayos X</h3>
                         <p>Estudios de imagenología y análisis clínicos de laboratorio para diagnósticos precisos.</p>
@@ -229,6 +253,7 @@
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/emergency_care.jpg" alt="Urgencias y Hospitalización">
                         <span class="tag-categoria">Atención Crítica</span>
                         <h3>Urgencias y Hospitalización</h3>
                         <p>Atención médica inmediata las 24 horas con monitoreo constante y terapia de fluidos.</p>
@@ -246,90 +271,105 @@
             <div class="grid-cards">
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/dog_shampoo.jpg" alt="Shampoo para Perros">
                         <span class="tag-categoria">Higiene Perros</span>
                         <h3>Shampoo para Perros</h3>
-                        <p>Fórmula hipoalergénica con avena y aloe vera para piel sensible y pelaje brillante (500 ml).</p>
+                        <p>Fórmula hipoalergénica con avena y aloe vera para piel sensible y pelaje brillante (500 ml).
+                        </p>
                     </div>
                     <div class="precio">$185.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/cat_shampoo.jpg" alt="Shampoo para Gatos">
                         <span class="tag-categoria">Higiene Gatos</span>
                         <h3>Shampoo para Gatos</h3>
-                        <p>Limpieza suave sin lágrimas con pH neutro especial para felinos y control de caída de pelo (350 ml).</p>
+                        <p>Limpieza suave sin lágrimas con pH neutro especial para felinos y control de caída de pelo
+                            (350 ml).</p>
                     </div>
                     <div class="precio">$195.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/dog_treats.jpg" alt="Premios para Perros">
                         <span class="tag-categoria">Snacks Perros</span>
                         <h3>Premios para Perros</h3>
-                        <p>Galletas horneadas sabor tocino y tiras de pollo deshidratado ricas en proteína (Bolsa 250 g).</p>
+                        <p>Galletas horneadas sabor tocino ricas en proteína (Bolsa 225 g).</p>
                     </div>
                     <div class="precio">$110.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/cat_treats.jpg" alt="Premios para Gatos">
                         <span class="tag-categoria">Snacks Gatos</span>
                         <h3>Premios para Gatos</h3>
-                        <p>Bocaditos cremosos sabor salmón y atún con taurina para el cuidado urinario (Paquete 5 tubos).</p>
+                        <p>Bocaditos sabor salmón y atún con taurina (Paquete 5 tubos).</p>
                     </div>
                     <div class="precio">$95.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
-                        <span class="tag-categoria">Farmacia</span>
-                        <h3>Pipeta Antipulgas</h3>
-                        <p>Protección mensual efectiva contra pulgas, garrapatas y piojos para perros y gatos.</p>
-                    </div>
-                    <div class="precio">$250.00 MXN</div>
-                </article>
-
-                <article class="card">
-                    <div>
+                        <img class="card-img" src="img/premium_cat_food.jpg" alt="Alimento Premium Para Gatos">
                         <span class="tag-categoria">Nutrición</span>
-                        <h3>Alimento Premium</h3>
-                        <p>Croquetas balanceadas para cachorro, adulto y senior con vitaminas y omegas esenciales (Bulto 4 kg).</p>
+                        <h3>Alimento Premium Para Gatos</h3>
+                        <p>Receta premium con proteínas de alta calidad, taurina y fibra para apoyar el cuidado renal y
+                            digestivo (Bulto 3 kg).</p>
                     </div>
                     <div class="precio">$450.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/premium_dog_food.jpg" alt="Alimento Premium Para Perros">
+                        <span class="tag-categoria">Nutrición</span>
+                        <h3>Alimento Premium Para Perros</h3>
+                        <p>Fórmula nutritiva con glucosamina, minerales y omegas para fortalecer articulaciones y
+                            mantener un pelaje sano (Bulto 5 kg).</p>
+                    </div>
+                    <div class="precio">$450.00 MXN</div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <img class="card-img" src="img/cat_litter.jpg" alt="Arena para Gatos">
                         <span class="tag-categoria">Higiene Gatos</span>
-                        <h3>Arena Aglutinante</h3>
-                        <p>Arena sanitaria libre de polvo con carbón activado para máximo control de olores (Bolsa 10 kg).</p>
+                        <h3>Arena para Gatos</h3>
+                        <p>Arena sanitaria para las necesidades de tu gato (Bolsa 10 kg).</p>
                     </div>
                     <div class="precio">$240.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/dog_toy.jpg" alt="Juguete Cuerda para Morder">
                         <span class="tag-categoria">Accesorios</span>
-                        <h3>Cepillo Carda Deslanador</h3>
-                        <p>Ideal para retirar pelo muerto y evitar nudos sin lastimar la piel de tu mascota.</p>
+                        <h3>Juguete Cuerda para Morder</h3>
+                        <p>Cuerda resistente para morder y entretenimiento.</p>
                     </div>
-                    <div class="precio">$160.00 MXN</div>
+                    <div class="precio">$.00 MXN</div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/cat_toy.jpg" alt="Caña Interactiva para Gatos">
                         <span class="tag-categoria">Accesorios</span>
-                        <h3>Juguete Mordedera Dental</h3>
-                        <p>Hueso de caucho resistente que ayuda a limpiar los dientes y reducir el estrés.</p>
+                        <h3>Caña Interactiva para Gatos</h3>
+                        <p>Caña con plumas para jugar con tu gato, estimular su instinto de caza y mantenerlo activo.
+                        </p>
                     </div>
-                    <div class="precio">$135.00 MXN</div>
+                    <div class="precio">$120.00 MXN</div>
                 </article>
-
+                
                 <article class="card">
                     <div>
+                        <img class="card-img" src="img/animal_bed.jpg" alt="Cama Ortopédica Lavable">
                         <span class="tag-categoria">Descanso</span>
-                        <h3>Cama Ortopédica Lavable</h3>
-                        <p>Colchoneta acolchada con funda desmontable y base antiderrapante para perros y gatos.</p>
+                        <h3>Cama Para Mascotas Lavable</h3>
+                        <p>Colchoneta acolchada con base antiderrapante para perros y gatos.</p>
                     </div>
                     <div class="precio">$520.00 MXN</div>
                 </article>
@@ -337,5 +377,7 @@
         </section>
     </main>
 
+    <script type="module" src="js/nav.js"></script>
 </body>
+
 </html>
