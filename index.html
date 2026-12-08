@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,103 +17,87 @@
             color: #2b4c7e;
         }
 
+        /* ---------- Top bar ---------- */
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             padding: 0 10px;
-        }
-
-        .brand-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
         }
 
         .top-bar h1 {
             margin: 0;
-            font-size: 40px;
+            font-size: 38px;
             color: #2b4c7e;
         }
 
-        .brand-logo {
-            width: 75px;
-            height: 75px;
-            border-radius: 12px;
-            object-fit: contain;
-            background-color: #ffffff;
-            border: 2px solid #bce0fd;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-            padding: 4px;
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
         }
 
         nav a {
-            margin-left: 25px;
+            margin-left: 22px;
             text-decoration: none;
             color: #4a90e2;
             font-weight: bold;
             font-size: 18px;
         }
 
+        nav a:first-child {
+            margin-left: 0;
+        }
+
         nav a:hover {
             color: #2b4c7e;
         }
 
-        .main-layout {
-            display: flex;
-            gap: 30px;
-            align-items: stretch;
-        }
-
-        .col-left {
-            width: 330px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
+        /* ---------- ACCEDE box (top right) ---------- */
         .caja-accede {
             border: 2px dashed #a3c9f1;
             background-color: #ffffff;
-            padding: 25px;
-            border-radius: 16px;
+            padding: 12px 18px;
+            border-radius: 14px;
             text-align: center;
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
         .caja-accede h3 {
-            margin-top: 0;
+            margin: 0;
             color: #2b4c7e;
-            font-size: 20px;
-            margin-bottom: 4px;
+            font-size: 16px;
+            line-height: 1.2;
         }
 
         .subtexto-accede {
-            font-size: 13px;
+            font-size: 11px;
             color: #5a738e;
-            margin-top: 0;
-            margin-bottom: 16px;
+            margin: 2px 0 0 0;
+            font-weight: normal;
         }
 
         .btn-auth {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 10px;
+            display: inline-block;
+            padding: 9px 16px;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: bold;
             text-decoration: none;
             cursor: pointer;
             transition: background 0.3s;
             text-align: center;
+            white-space: nowrap;
         }
 
         .btn-login {
             background-color: #4a90e2;
             color: white;
-            border: none;
+            border: 2px solid #4a90e2;
         }
 
         .btn-login:hover {
@@ -131,46 +114,8 @@
             background-color: #e1f0fa;
         }
 
-        .avatar-circle {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid #a3c9f1;
-            background-color: #ffffff;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 24px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .redes {
-            border: 1px solid #bce0fd;
-            background-color: #ffffff;
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
-        }
-
-        .redes h3 {
-            margin-top: 0;
-            color: #2b4c7e;
-            font-size: 20px;
-            margin-bottom: 15px;
-        }
-
-        .redes p {
-            margin: 10px 0;
-            color: #5a738e;
-            font-size: 15px;
-        }
-
-        .col-right {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        /* ---------- Main card ---------- */
+        .main-card {
             background-color: #ffffff;
             border: 1px solid #bce0fd;
             border-radius: 16px;
@@ -178,16 +123,33 @@
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
         }
 
+        /* ---------- Hero: logo | image | text ---------- */
         .hero-banner {
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1.5fr;
             align-items: center;
-            justify-content: space-between;
-            gap: 35px;
+            gap: 30px;
+        }
+
+        .hero-logo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo {
             width: 100%;
+            max-width: 230px;
+            height: auto;
+            object-fit: contain;
+            background-color: #ffffff;
+            border: 3px solid #bce0fd;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .hero-image-box {
-            flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -202,7 +164,6 @@
         }
 
         .hero-info {
-            flex: 1.3;
             text-align: left;
             background-color: #f8fbfe;
             border: 1px solid #bce0fd;
@@ -277,12 +238,11 @@
             background-color: #e1f0fa;
         }
 
+        /* ---------- Offers ---------- */
         .destacados-section {
-            width: 100%;
-            margin-top: 25px;
-            padding-top: 20px;
+            margin-top: 30px;
+            padding-top: 22px;
             border-top: 2px solid #e1f0fa;
-            text-align: left;
         }
 
         .destacados-header {
@@ -312,7 +272,7 @@
 
         .destacados-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 15px;
         }
 
@@ -326,6 +286,15 @@
 
         .mini-card:hover {
             transform: translateY(-3px);
+        }
+
+        .mini-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: block;
         }
 
         .mini-card span {
@@ -351,141 +320,181 @@
             line-height: 1.4;
         }
 
-        .mini-img {
-            width: 100%;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            display: block;
+        /* ---------- Info row at the bottom ---------- */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .redes {
+            border: 1px solid #bce0fd;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .redes h3 {
+            margin-top: 0;
+            color: #2b4c7e;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .redes p {
+            margin: 10px 0;
+            color: #5a738e;
+            font-size: 15px;
+        }
+
+        /* ---------- Smaller screens ---------- */
+        @media (max-width: 1000px) {
+            .hero-banner {
+                grid-template-columns: 1fr;
+            }
+            .destacados-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+            .top-bar,
+            .top-right {
+                flex-direction: column;
+                gap: 15px;
+            }
         }
     </style>
 </head>
-
 <body>
 
     <header class="top-bar">
-        <div class="brand-container">
-            <h1>My Home Vet</h1>
-            <img src="Logotipo.jpeg" alt="Logo" class="brand-logo">
-        </div>
-        <nav>
-            <a href="index.html">Principal</a>
-            <a href="acerca.html">Acerca</a>
-            <a href="catalogo.html">Servicios y Productos</a>
-            <a href="login.html">Agendar Cita</a>
-        </nav>
-    </header>
+        <h1>My Home Vet</h1>
 
-    <main class="main-layout">
-        <aside class="col-left">
+        <div class="top-right">
+            <nav>
+                <a href="index.html">Principal</a>
+                <a href="acerca.html">Acerca</a>
+                <a href="catalogo.html">Servicios y Productos</a>
+                <a href="login.html">Agendar Cita</a>
+            </nav>
+
             <div class="caja-accede">
-                <h3>ACCEDE</h3>
-                <p class="subtexto-accede">para agendar una cita</p>
+                <div>
+                    <h3>ACCEDE</h3>
+                    <p class="subtexto-accede">para agendar una cita</p>
+                </div>
                 <a href="login.html" class="btn-auth btn-login">Iniciar Sesión</a>
                 <a href="registro.html" class="btn-auth btn-register">Regístrate</a>
             </div>
+        </div>
+    </header>
 
-            <div class="redes">
-                <h3>Horario de Atención</h3>
-                <p>🕒 Lunes a Viernes: 9:00 AM - 7:00 PM</p>
-                <p>🕒 Sábados: 9:00 AM - 3:00 PM</p>
-                <p>🚨 Urgencias: 24 horas</p>
+    <main class="main-card">
+        <section class="hero-banner">
+            <div class="hero-logo-box">
+                <img class="hero-logo" src="img/Logotipo.jpeg" alt="Logo My Home Vet">
             </div>
 
-            <div class="redes">
-                <h3>Redes Sociales</h3>
-                <p> F My Home Vet</p>
-                <p>X @myhomevet</p>
-                <p>📷 @myhomevet</p>
-                <p>📞 +52 55 2348 6050</p>
-                <p>📧 myhomevet@hotmail.com</p>
-            </div>
-        </aside>
-
-        <section class="col-right">
-            <div class="hero-banner">
-                <div class="hero-image-box">
-                    <img class="imagen-central" src="veterinarios.jpg" alt="Veterinarios My Home Vet">
-                </div>
-                <div class="hero-info">
-                    <p class="eslogan">Sanando patitas, uniendo familias.</p>
-                    <p class="hero-desc">
-                        Cuidamos la salud y bienestar de tus mascotas con atención médica profesional, estética
-                        especializada y los mejores productos en un solo lugar.
-                    </p>
-                    <ul class="hero-lista">
-                        <li>✔ Médicos veterinarios certificados y trato cálido</li>
-                        <li>✔ Cirugías seguras, vacunación y estética canina/felina</li>
-                        <li>✔ Farmacia veterinaria, alimentos y accesorios</li>
-                    </ul>
-                    <div class="hero-acciones">
-                        <a href="catalogo.html" class="btn-hero-primario">Explorar Servicios y Productos</a>
-                        <a href="login.html" class="btn-hero-secundario">Agendar Cita</a>
-                    </div>
-                </div>
+            <div class="hero-image-box">
+                <img class="imagen-central" src="img/veterinarios.jpg" alt="Veterinarios My Home Vet">
             </div>
 
-            <div class="destacados-section">
-                <div class="destacados-header">
-                    <h3>Lo que ofrecemos</h3>
-                    <a href="catalogo.html" class="ver-todo">Ver catálogo completo →</a>
-                </div>
-                <div class="destacados-grid">
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/vaccination.jpg" alt="Vacunación">
-                        <span>Servicio</span>
-                        <h4>Vacunación</h4>
-                        <p>Esquemas completos y refuerzos anuales para perros y gatos.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/grooming.jpg" alt="Corte de Pelo y Baño">
-                        <span>Estética</span>
-                        <h4>Corte de Pelo y Baño</h4>
-                        <p>Baño medicado, corte según raza, limpieza de oídos y uñas.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/dental_cleaning.jpg" alt="Limpieza Dental">
-                        <span>Servicio</span>
-                        <h4>Limpieza Dental</h4>
-                        <p>Profilaxis ultrasónica para prevenir sarro y enfermedades bucales.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/emergency_care.jpg" alt="Urgencias">
-                        <span>Servicio</span>
-                        <h4>Urgencias 24 horas</h4>
-                        <p>Atención inmediata con monitoreo constante y terapia de fluidos.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/dog_shampoo.jpg" alt="Shampoo para Perros">
-                        <span>Tienda</span>
-                        <h4>Shampoo para Perros</h4>
-                        <p>Fórmula hipoalergénica de avena y aloe vera para piel sensible.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/premium_cat_food.jpg" alt="Alimento Premium">
-                        <span>Tienda</span>
-                        <h4>Alimento Premium</h4>
-                        <p>Croquetas especializadas para cachorro, adulto y senior.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/dog_toy.jpg" alt="Juguete de cuerda para morder">
-                        <span>Tienda</span>
-                        <h4>Juguete de cuerda para morder</h4>
-                        <p>Cuerda resistente con una pelota en cada extremo, ideal para jugar.</p>
-                    </div>
-                    <div class="mini-card">
-                        <img class="mini-img" src="img/animal_bed.jpg" alt="Cama Ortopédica">
-                        <span>Tienda</span>
-                        <h4>Cama Ortopédica Lavable</h4>
-                        <p>Colchoneta acolchada con funda desmontable y base antiderrapante.</p>
-                    </div>
+            <div class="hero-info">
+                <p class="eslogan">Sanando patitas, uniendo familias.</p>
+                <p class="hero-desc">
+                    Cuidamos la salud y bienestar de tus mascotas con atención médica profesional, estética especializada y los mejores productos en un solo lugar.
+                </p>
+                <ul class="hero-lista">
+                    <li>✔ Médicos veterinarios certificados y trato cálido</li>
+                    <li>✔ Cirugías seguras, vacunación y estética canina/felina</li>
+                    <li>✔ Farmacia veterinaria, alimentos y accesorios</li>
+                </ul>
+                <div class="hero-acciones">
+                    <a href="catalogo.html" class="btn-hero-primario">Explorar Servicios y Productos</a>
+                    <a href="login.html" class="btn-hero-secundario">Agendar Cita</a>
                 </div>
             </div>
+        </section>
+
+        <section class="destacados-section">
+            <div class="destacados-header">
+                <h3>Lo que ofrecemos</h3>
+                <a href="catalogo.html" class="ver-todo">Ver catálogo completo →</a>
+            </div>
+            <div class="destacados-grid">
+                <div class="mini-card">
+                    <img class="mini-img" src="img/vaccination.jpg" alt="Vacunación">
+                    <span>Servicio</span>
+                    <h4>Vacunación</h4>
+                    <p>Esquemas completos y refuerzos anuales para perros y gatos.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/grooming.jpg" alt="Corte de Pelo y Baño">
+                    <span>Estética</span>
+                    <h4>Corte de Pelo y Baño</h4>
+                    <p>Baño medicado, corte según raza, limpieza de oídos y uñas.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/dental_cleaning.jpg" alt="Limpieza Dental">
+                    <span>Servicio</span>
+                    <h4>Limpieza Dental</h4>
+                    <p>Profilaxis ultrasónica para prevenir sarro y enfermedades bucales.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/emergency_care.jpg" alt="Urgencias">
+                    <span>Servicio</span>
+                    <h4>Urgencias 24 horas</h4>
+                    <p>Atención inmediata con monitoreo constante y terapia de fluidos.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/dog_shampoo.jpg" alt="Shampoo para Perros">
+                    <span>Tienda</span>
+                    <h4>Shampoo para Perros</h4>
+                    <p>Fórmula hipoalergénica de avena y aloe vera para piel sensible.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/premium_cat_food.jpg" alt="Alimento Premium">
+                    <span>Tienda</span>
+                    <h4>Alimento Premium</h4>
+                    <p>Croquetas especializadas para cachorro, adulto y senior.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/dog_toy.jpg" alt="Juguete de cuerda para morder">
+                    <span>Tienda</span>
+                    <h4>Juguete de cuerda para morder</h4>
+                    <p>Cuerda resistente con una pelota en cada extremo, ideal para jugar.</p>
+                </div>
+                <div class="mini-card">
+                    <img class="mini-img" src="img/animal_bed.jpg" alt="Cama Ortopédica">
+                    <span>Tienda</span>
+                    <h4>Cama Ortopédica Lavable</h4>
+                    <p>Colchoneta acolchada con funda desmontable y base antiderrapante.</p>
+                </div>
             </div>
         </section>
     </main>
+
+    <section class="info-row">
+        <div class="redes">
+            <h3>Horario de Atención</h3>
+            <p>🕒 Lunes a Viernes: 9:00 AM - 7:00 PM</p>
+            <p>🕒 Sábados: 9:00 AM - 3:00 PM</p>
+            <p>🚨 Urgencias: 24 horas</p>
+        </div>
+
+        <div class="redes">
+            <h3>Redes Sociales</h3>
+            <p> F  My Home Vet</p>
+            <p>X  @myhomevet</p>
+            <p>📷 @myhomevet</p>
+            <p>📞 +52 55 2348 6050</p>
+            <p>📧 myhomevet@hotmail.com</p>
+        </div>
+    </section>
+
     <script type="module" src="js/nav.js"></script>
 </body>
-
 </html>
